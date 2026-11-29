@@ -26,26 +26,16 @@
     enable = true;
     pinentry.package = pkgs.pinentry-curses;
   };
+
   home.packages = with pkgs; [
-    android-tools
-    obsidian
-    easyeffects
-    open-scq30
-    trash-cli
-    stow
-    gnupg
-    yt-dlp
-    fastfetch
-    mpv
     kitty
-    kdePackages.gwenview
-    qbittorrent
-    sqlitebrowser
-    dbeaver-bin
     chromium
+    nextcloud-talk-desktop
     telegram-desktop
-    rustdesk
-    virt-viewer # spice viewer
+    kdePackages.gwenview
+    mpv
+    easyeffects
+    obsidian
     (onlyoffice-desktopeditors.override {
       extraFontPackages = [
         corefonts
@@ -53,15 +43,19 @@
       ];
     })
     nextcloud-client
-    nextcloud-talk-desktop
+    qbittorrent
+    yt-dlp
+    rustdesk
+    virt-viewer # spice viewer
+    dbeaver-bin
+    sqlitebrowser
+    android-tools
+    open-scq30 # soundcore headphones
+    fastfetch
+    gnupg
     pi-coding-agent
-
-    # # You can also create simple shell scripts directly inside your
-    # # configuration. For example, this adds a command 'my-hello' to your
-    # # environment:
-    # (pkgs.writeShellScriptBin "my-hello" ''
-    #   echo "Hello, ${config.home.username}!"
-    # '')
+    stow
+    trash-cli
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
