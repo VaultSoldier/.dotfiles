@@ -122,11 +122,11 @@
         "quickshell": "quickshell"
       },
       "locked": {
-        "lastModified": 1795891184,
-        "narHash": "sha256-coZ21XvpT69fBOoVkxb4aksGuw3rdZF2gRU/l0iFFAY=",
+        "lastModified": 1795969830,
+        "narHash": "sha256-nPwHfF7QKQg0vKzHOG8ossyUJDpKXNI3xu20pJNjwQI=",
         "owner": "VaultSoldier",
         "repo": "shell",
-        "rev": "10a5fec9fa844beea11f9b71ccd0681ce70fdba7",
+        "rev": "78c1d86d143ff8615498f941d748ec0036788431",
         "type": "github"
       },
       "original": {
@@ -387,11 +387,11 @@
     },
     "nixpkgs-stable": {
       "locked": {
-        "lastModified": 1795941625,
-        "narHash": "sha256-7QLikaS1cgUcQZH5jCdRUerqz3QcRGeWBleuoLS8eNM=",
+        "lastModified": 1795963614,
+        "narHash": "sha256-n1a5xx+EsopmJXtW7iCKm/ZdWxndx4FJT8ZFpGbvkXo=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a76f2a356b0ba091c4358c74f26f75dd5529c60a",
+        "rev": "9aa1957a97793db1ac0df0b9f6a9d1da286a24f9",
         "type": "github"
       },
       "original": {
