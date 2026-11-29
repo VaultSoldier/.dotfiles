@@ -112,6 +112,18 @@
     '';
   };
 
+  # stop .gtkrc rewrites
+  xdg.configFile."kded5rc" = {
+    force = true;
+    text = ''
+      [Module-device_automounter]
+      autoload=false
+
+      [Module-gtkconfig]
+      autoload=false
+    '';
+  };
+
   xdg.configFile."autostart/bitwarden.desktop" = {
     force = true;
     source = "${pkgs.bitwarden-desktop}/share/applications/bitwarden.desktop";
