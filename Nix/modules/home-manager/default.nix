@@ -16,7 +16,6 @@
 
   home.username = "vs";
   home.homeDirectory = "/home/vs";
-
   xdg.enable = true;
   xdg.userDirs = {
     enable = true;
@@ -27,8 +26,6 @@
     enable = true;
     pinentry.package = pkgs.pinentry-curses;
   };
-  # The home.packages option allows you to install Nix packages into your
-  # environment.
   home.packages = with pkgs; [
     android-tools
     obsidian
@@ -58,12 +55,6 @@
     nextcloud-client
     nextcloud-talk-desktop
     pi-coding-agent
-
-    # # It is sometimes useful to fine-tune packages, for example, by applying
-    # # overrides. You can do that directly here, just don't forget the
-    # # parentheses. Maybe you want to install Nerd Fonts with a limited number of
-    # # fonts?
-    # (pkgs.nerdfonts.override { fonts = [ "FantasqueSansMono" ]; })
 
     # # You can also create simple shell scripts directly inside your
     # # configuration. For example, this adds a command 'my-hello' to your
@@ -101,7 +92,7 @@
   #
   #  /etc/profiles/per-user/vs/etc/profile.d/hm-session-vars.sh
 
-  # pam_kwallet5 only auto-unlocks a wallet named exactly "kdewallet"
+  # INFO: pam_kwallet5 only auto-unlocks a wallet named exactly "kdewallet"
   xdg.configFile."kwalletrc" = {
     force = true;
     text = ''
@@ -112,7 +103,7 @@
     '';
   };
 
-  # stop .gtkrc rewrites
+  # INFO: stop .gtkrc rewrites
   xdg.configFile."kded5rc" = {
     force = true;
     text = ''
