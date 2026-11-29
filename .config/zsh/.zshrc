@@ -138,6 +138,7 @@ zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 
 eval "$(zoxide init --cmd cd zsh)"
 eval "$(fzf --zsh)"
+eval "$(devenv hook zsh)"
 
 # blinking beam
 echo -ne '\e[6 q'

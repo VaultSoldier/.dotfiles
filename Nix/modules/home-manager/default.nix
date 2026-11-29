@@ -28,6 +28,7 @@
   };
 
   home.packages = with pkgs; [
+    devenv
     kitty
     chromium
     nextcloud-talk-desktop
