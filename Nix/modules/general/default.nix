@@ -5,7 +5,6 @@
     ./bitwarden.nix
     ./code.nix
     ./dolphin.nix
-    ./gui.nix
     ./kanata.nix
     ./neovim.nix
     ./podman.nix
@@ -27,19 +26,25 @@
     unzip
     unrar
     tealdeer
-    xlsclients
     wineWow64Packages.waylandFull
-    pulseaudio # pactl
-    yt-dlp
     ffmpeg
-    trash-cli
-    speedtest-cli
-    stow
     ncdu # tui du
-    fastfetch
-    ipfetch
-    pi-coding-agent
   ];
 
   programs.tmux.enable = true;
+  programs.amnezia-vpn.enable = true;
+
+  programs.winbox = {
+    enable = true;
+    package = pkgs.winbox4;
+    openFirewall = true;
+  };
+  programs.throne = {
+    enable = true;
+    tunMode.enable = true;
+  };
+  programs.localsend = {
+    enable = true;
+    openFirewall = true;
+  };
 }

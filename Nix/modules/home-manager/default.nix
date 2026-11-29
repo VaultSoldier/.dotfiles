@@ -30,8 +30,34 @@
   # The home.packages option allows you to install Nix packages into your
   # environment.
   home.packages = with pkgs; [
-    gnupg
     android-tools
+    obsidian
+    easyeffects
+    open-scq30
+    trash-cli
+    stow
+    gnupg
+    yt-dlp
+    fastfetch
+    mpv
+    kitty
+    kdePackages.gwenview
+    qbittorrent
+    sqlitebrowser
+    dbeaver-bin
+    chromium
+    telegram-desktop
+    rustdesk
+    virt-viewer # spice viewer
+    (onlyoffice-desktopeditors.override {
+      extraFontPackages = [
+        corefonts
+        vista-fonts
+      ];
+    })
+    nextcloud-client
+    nextcloud-talk-desktop
+    pi-coding-agent
 
     # # It is sometimes useful to fine-tune packages, for example, by applying
     # # overrides. You can do that directly here, just don't forget the
