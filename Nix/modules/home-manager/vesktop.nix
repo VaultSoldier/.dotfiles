@@ -4,20 +4,23 @@
     settings = {
       appBadge = false;
       arRPC = true;
-      checkUpdates = false;
+      checkUpdates = true;
       customTitleBar = false;
+      nativeTitleBar = true;
       minimizeToTray = true;
+      autoStartMinimized = true;
       clickTrayToShowHide = true;
       tray = true;
       splashTheming = true;
       staticTitle = true;
       hardwareAcceleration = true;
-      hardwareVideoAcceleration = false;
+      hardwareVideoAcceleration = true;
+      hardwareVideoEncoding = true;
       discordBranch = "stable";
     };
   };
   programs.vesktop.vencord.settings = {
-    autoUpdate = false;
+    autoUpdate = true;
     autoUpdateNotification = false;
     notifyAboutUpdates = false;
     useQuickCss = true;
