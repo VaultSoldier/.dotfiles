@@ -1,9 +1,7 @@
 { pkgs, lib, ... }:
 {
   imports = [
-    ./ansible.nix
     ./bitwarden.nix
-    ./code.nix
     ./dolphin.nix
     ./kanata.nix
     ./neovim.nix
@@ -29,6 +27,18 @@
     wineWow64Packages.waylandFull
     ffmpeg
     ncdu # tui du
+
+    # code
+    terraform
+    ansible
+    dart
+    clang
+    gcc
+    go
+    nodejs
+    sqlite
+    python314
+    uv
   ];
 
   programs.tmux.enable = true;
