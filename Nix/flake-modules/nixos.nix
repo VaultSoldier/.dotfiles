@@ -6,11 +6,6 @@ let
   system = "x86_64-linux";
   commonModules = [
     ../configuration.nix
-    ../modules/desktop-environments
-    ../modules/packages/games
-    ../modules/packages
-    ../modules/stylix
-    ../modules/system
     inputs.home-manager.nixosModules.home-manager
     {
       home-manager.useGlobalPkgs = true;

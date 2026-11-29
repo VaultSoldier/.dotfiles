@@ -1,6 +1,14 @@
 { pkgs, ... }:
 
 {
+  imports = [
+    ./modules/general
+    ./modules/system
+    ./modules/stylix
+    ./modules/games
+    ./modules/desktop-environments
+  ];
+
   nixpkgs.config.allowUnfree = true;
   hardware.enableAllFirmware = true;
   hardware.enableAllHardware = true;

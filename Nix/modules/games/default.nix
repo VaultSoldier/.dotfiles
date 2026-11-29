@@ -1,7 +1,7 @@
 { pkgs, lib, ... }:
 {
   imports = [
-    ./other.nix
+    ./general.nix
     ./steam.nix
   ];
   programs.gamemode.enable = true;
