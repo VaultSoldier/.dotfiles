@@ -238,8 +238,24 @@ hl.bind(mainMod .. " + SHIFT + P", hl.dsp.window.pin(), {
 	description = "Toggle pin (always on top)",
 })
 -- Group = tabbed container. SUPER+G folds the focused window with its neighbour;
--- SUPER+G again disbands it. Windows keep entering the group until it is locked.
+-- SUPER+G again disbands it. Windows keep entering the group until it is locked
+-- (group.auto_group = true), so SUPER+SHIFT+G is the "freeze this tab bar" key.
+-- Cycling tabs also works with the mouse wheel over the groupbar (groupbar.scrolling).
 hl.bind(mainMod .. " + G", hl.dsp.group.toggle(), { description = "Toggle a group (tabbing) for this window" })
+hl.bind(mainMod .. " + SHIFT + G", hl.dsp.group.lock(), {
+	description = "Lock/unlock this group (new windows stop joining)",
+})
+hl.bind(mainMod .. " + ALT + h", hl.dsp.group.prev(), { description = "Previous tab in this group" })
+hl.bind(mainMod .. " + ALT + l", hl.dsp.group.next(), { description = "Next tab in this group" })
+hl.bind(mainMod .. " + ALT + SHIFT + h", hl.dsp.group.move_window({ forward = false }), {
+	description = "Reorder this tab left within the group",
+})
+hl.bind(mainMod .. " + ALT + SHIFT + l", hl.dsp.group.move_window({ forward = true }), {
+	description = "Reorder this tab right within the group",
+})
+hl.bind(mainMod .. " + ALT + j", hl.dsp.window.move({ out_of_group = true }), {
+	description = "Detach this tab from the group into its own tile",
+})
 
 -- Clipboard and emoji
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("caelestia clipboard"), {
