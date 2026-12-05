@@ -146,11 +146,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796471648,
-        "narHash": "sha256-ONWogQnwKMCBu07v1Tw6T11qCftqZBKASd4KMLPL70o=",
+        "lastModified": 1796489857,
+        "narHash": "sha256-pT/68ip2SWfaIusLwWjLEI2fqbW2LUtU4k3fqwtzd+4=",
         "owner": "zhaofengli",
         "repo": "colmena",
-        "rev": "044036dd3a6e6d39909bdff9b1494d60e6bc4992",
+        "rev": "f691f3eb3bff03237661503f790501c24e4ccdd1",
         "type": "github"
       },
       "original": {
@@ -387,11 +387,11 @@
     },
     "nixpkgs-stable": {
       "locked": {
-        "lastModified": 1796455029,
-        "narHash": "sha256-2MwVzdTX24nRnL8iznC0UgtIv98ebiF3aL1xWevpzwU=",
+        "lastModified": 1796493674,
+        "narHash": "sha256-V3fyz9jHbtHCiesN75BRoV9CbeSwEB9bxM1DpARRQG0=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "6c740073a9e48e154c6df091117249e42cfae3b4",
+        "rev": "608eb6a5af835c55d57dd4b6b7150a3e5edfdad6",
         "type": "github"
       },
       "original": {
