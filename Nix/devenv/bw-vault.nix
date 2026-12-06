@@ -1,12 +1,3 @@
-# Devenv module: Bitwarden accounts + the ansible-vault password taken from one
-# of them. One bw profile = one server + one logged-in account (bw refuses server
-# changes after login), so each account is a separate instance with its own
-# `bw-<name>` binary, CLI profile and session cache.
-#
-# Project wiring (devenv.local.nix stays gitignored):
-#   imports = [ /home/vs/.dotfiles/Nix/devenv/bw-vault.nix ];
-#   bwVault.instances.ssk.bw = { server = ...; email = ...; passwordFile = ...; };
-#   bwVault.ansible = { instance = "ssk"; item = "ansible vaults"; };
 {
   pkgs,
   lib,
