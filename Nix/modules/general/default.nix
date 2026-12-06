@@ -31,7 +31,6 @@
     # code
     terraform
     ansible
-    dart
     clang
     gcc
     go
