@@ -78,6 +78,14 @@ lib.mkIf config.desktop.hyprland.enable {
   systemd.user.services.plasma-kwallet-pam = {
     description = "Feed the SDDM login password to the PAM-started ksecretd (KWallet unlock)";
     partOf = [ "graphical-session.target" ];
+    after = lib.mkIf config.desktop.plasma6.enable [
+      "plasma-kwin_wayland.service"
+      "plasma-kcminit.service"
+    ];
+    before = lib.mkIf config.desktop.plasma6.enable [
+      "plasma-plasmashell.service"
+      "plasma-kded6.service"
+    ];
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
