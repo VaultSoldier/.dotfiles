@@ -9,9 +9,7 @@ return {
         mode = 'buffers', -- set to "tabs" to show tabs instead
         numbers = 'ordinal', -- "none" | "ordinal" | "buffer_id"
         close_command = 'bdelete! %d',
-        offsets = {
-          { filetype = 'neo-tree', text = 'File Explorer', highlight = 'Directory', separator = true },
-        },
+        offsets = {},
         sort_by = 'insert_after_current',
         separator_style = 'thin', -- "slant" | "thick" | "thin" | { 'any', 'any' }
         tab_size = 10,
