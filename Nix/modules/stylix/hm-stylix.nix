@@ -10,4 +10,5 @@
   stylix.targets.zen-browser.enable = false;
   stylix.targets.vesktop.enable = false;
   stylix.targets.spicetify.enable = false;
+  stylix.targets.river.enable = false; # river isn't used; its settings option was renamed upstream
 }
