@@ -1,13 +1,8 @@
 local M = {}
 
-function M.Init(map)
+function M.InitGlobal(map)
   local snacks = require 'snacks'
   local picker = snacks.picker
-  local gitsigns = require 'gitsigns'
-
-  -- toggle git
-  map('n', '<leader>tb', gitsigns.toggle_current_line_blame, { desc = '[b] git show blame line' })
-  map('n', '<leader>tD', gitsigns.preview_hunk_inline, { desc = '[D] git show deleted' })
 
   -- Git --
   map('n', '<leader>gb', picker.git_branches, { desc = '[b]ranches' })
@@ -21,6 +16,15 @@ function M.Init(map)
   map({ 'n', 'v' }, '<leader>gB', function()
     snacks.gitbrowse()
   end, { desc = '[G]it [B]rowse' })
+end
+
+-- Buffer-local git operations (gitsigns): only meaningful with an attached buffer
+function M.Init(map)
+  local gitsigns = require 'gitsigns'
+
+  -- toggle git
+  map('n', '<leader>tb', gitsigns.toggle_current_line_blame, { desc = '[b] git show blame line' })
+  map('n', '<leader>tD', gitsigns.preview_hunk_inline, { desc = '[D] git show deleted' })
 
   -- git hunk
   map('n', '<leader>hs', gitsigns.stage_hunk, { desc = 'git [s]tage hunk' })

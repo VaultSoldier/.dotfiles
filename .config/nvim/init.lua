@@ -91,6 +91,7 @@ require 'config.autocmds'
 require 'config.options'
 require 'config.keymaps.find'
 require('config.keymaps.global').Init()
+require('config.keymaps.git').InitGlobal(vim.keymap.set)
 require('config.keymaps.terminal').Init()
 
 -- session restoration options
