@@ -379,6 +379,7 @@ in
       thickness = lib.mkDefault 2;
       rounding = lib.mkDefault 25;
       smoothing = lib.mkDefault 20;
+      screenRounding = lib.mkDefault 0;
     };
     dashboard = {
       enabled = lib.mkDefault true;
@@ -553,6 +554,7 @@ in
     };
     lock = {
       enabled = lib.mkDefault true;
+      hidden = lib.mkDefault false;
       useWallpaper = lib.mkDefault false;
       recolourLogo = lib.mkDefault true;
       enableFprint = lib.mkDefault false;
@@ -581,6 +583,7 @@ in
     };
     osd = {
       enabled = lib.mkDefault true;
+      showOnHover = lib.mkDefault true;
       enableBrightness = lib.mkDefault true;
       enableMicrophone = lib.mkDefault false;
       hideDelay = lib.mkDefault 2000;
@@ -633,6 +636,7 @@ in
     };
     utilities = {
       enabled = lib.mkDefault true;
+      showOnHover = lib.mkDefault true;
       vpn.selectedProvider = lib.mkDefault "split-home";
       maxToasts = lib.mkDefault 2;
       gameMode.options = lib.mkDefault {
