@@ -1,5 +1,28 @@
 local M = {}
 
+-- Snacks positions diff items at the hunk header line (snacks.nvim #2721).
+local function transform(item)
+  if not (item.pos and item.block and item.block.hunks) then
+    return item
+  end
+  for _, h in ipairs(item.block.hunks) do
+    if h.line == item.pos[1] then
+      local n = h.line -- new-file line of the hunk's first body line
+      for _, line in ipairs(h.diff) do
+        local c = line:sub(1, 1)
+        if c == ' ' then
+          n = n + 1
+        elseif c == '+' or c == '-' then
+          item.pos = { n, item.pos[2] or 0 }
+          break
+        end
+      end
+      break
+    end
+  end
+  return item
+end
+
 function M.InitGlobal(map)
   local snacks = require 'snacks'
   local picker = snacks.picker
@@ -10,8 +33,29 @@ function M.InitGlobal(map)
   map('n', '<leader>gL', picker.git_log_line, { desc = '[L]og line' })
   map('n', '<leader>gs', picker.git_status, { desc = '[G]it [S]tatus' })
   map('n', '<leader>gS', picker.git_stash, { desc = '[G]it [S]tash' })
-  map('n', '<leader>gd', picker.git_diff, { desc = '[G]it [D]iff' })
   map('n', '<leader>gf', picker.git_log_file, { desc = '[G]it Log [F]ile' })
+
+  map('n', '<leader>gd', function()
+    local current = vim.api.nvim_buf_get_name(0)
+    local rel = current
+    local root = vim.fn.systemlist({ 'git', 'rev-parse', '--show-toplevel' })[1]
+    root = root and vim.fs.normalize(root) or ''
+    if root ~= '' and current:sub(1, #root + 1) == root .. '/' then
+      rel = current:sub(#root + 2)
+    end
+
+    picker.git_diff {
+      sort = { fields = { 'pinned:desc', 'score:desc', 'file', 'idx' } },
+      transform = function(item)
+        item.pinned = item.file == rel and 1 or 0
+        return transform(item)
+      end,
+    }
+  end, { desc = '[G]it [D]iff, current file first' })
+
+  map('n', '<leader>gD', function()
+    picker.git_diff { transform = transform }
+  end, { desc = '[G]it [D]iff' })
 
   map({ 'n', 'v' }, '<leader>gB', function()
     snacks.gitbrowse()
