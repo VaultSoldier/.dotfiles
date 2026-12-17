@@ -122,11 +122,11 @@
         "quickshell": "quickshell"
       },
       "locked": {
-        "lastModified": 1797328658,
-        "narHash": "sha256-9sB61YNHBstBwsnuyerkjYiJErnwYYUglt6XTHP6VxM=",
+        "lastModified": 1797500827,
+        "narHash": "sha256-JqGemIIA9/3ToFFFUHzI/gTq+MY0wPgNvAHlMGY01xg=",
         "owner": "VaultSoldier",
         "repo": "shell",
-        "rev": "d05b800146bf166a7a53a88d5dd9555623b2e504",
+        "rev": "653cb127769c4663d9f4f1dcfe1a500be7402fc1",
         "type": "github"
       },
       "original": {
