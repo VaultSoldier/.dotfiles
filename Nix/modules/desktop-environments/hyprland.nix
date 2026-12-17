@@ -91,7 +91,12 @@ lib.mkIf config.desktop.hyprland.enable {
       RemainAfterExit = true;
       Slice = "background.slice";
       Environment = [ "PAM_KWALLET5_LOGIN=%t/kwallet5.socket" ];
-      ExecStart = "${pkgs.kdePackages.kwallet-pam}/libexec/pam_kwallet_init";
+      ExecStart = pkgs.writeShellScript "plasma-kwallet-pam-init" ''
+        if ${pkgs.iproute2}/bin/ss -x -l 2>/dev/null | ${pkgs.gnugrep}/bin/grep -qF "$PAM_KWALLET5_LOGIN"; then
+          exec ${pkgs.kdePackages.kwallet-pam}/libexec/pam_kwallet_init
+        fi
+        echo "plasma-kwallet-pam: no listener on $PAM_KWALLET5_LOGIN, skipping handoff" >&2
+      '';
     };
   };
 
