@@ -64,7 +64,6 @@ in
     system.flatpak.remotes.flathub-beta = lib.mkOptionDefault "https://flathub.org/beta-repo/flathub-beta.flatpakrepo";
 
     systemd.services.flatpak-repo = {
-      wantedBy = [ "multi-user.target" ];
       wants = [ "network-online.target" ];
       after = [ "network-online.target" ];
       path = [ cfg.package ];
@@ -80,7 +79,6 @@ in
     };
 
     systemd.services.flatpak-apps = lib.mkIf (cfg.apps != [ ]) {
-      wantedBy = [ "multi-user.target" ];
       wants = [ "network-online.target" ];
       after = [
         "flatpak-repo.service"
@@ -95,6 +93,14 @@ in
         RestartSec = "30s";
       };
       script = installScript;
+    };
+
+    systemd.timers.flatpak-apps-boot = lib.mkIf (cfg.apps != [ ]) {
+      wantedBy = [ "timers.target" ];
+      timerConfig = {
+        OnBootSec = "30s";
+        Unit = "flatpak-apps.service";
+      };
     };
 
     systemd.services.flatpak-update = lib.mkIf (cfg.autoUpdate && cfg.apps != [ ]) {
