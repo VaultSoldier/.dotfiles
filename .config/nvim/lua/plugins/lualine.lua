@@ -6,9 +6,24 @@ return {
   config = function()
     require('lualine').setup {
       -- Configuration below
-      section = {
+      sections = {
         lualine_c = {
-          { 'filename', path = 1 },
+          {
+            function()
+              local buf = vim.api.nvim_get_current_buf()
+              return vim.b[buf].term_title or require('config.keymaps.terminal').TermName(buf)
+            end,
+            cond = function()
+              return vim.bo[vim.api.nvim_get_current_buf()].buftype == 'terminal'
+            end,
+          },
+          {
+            'filename',
+            path = 1,
+            cond = function()
+              return vim.bo[vim.api.nvim_get_current_buf()].buftype ~= 'terminal'
+            end,
+          },
           {
             require('nvim-possession').status,
             cond = function()

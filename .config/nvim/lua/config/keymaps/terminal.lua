@@ -1,6 +1,33 @@
 local M = {}
 local snacks = require 'snacks'
 
+---Pretty terminal name: "<exe> @ <cwd dir>", e.g. "zsh @ ansible"
+function M.TermName(buf)
+  local info = vim.b[buf] and vim.b[buf].snacks_terminal
+  local cmd = type(info) == 'table' and info.cmd or nil
+  local exe
+  if type(cmd) == 'table' then
+    exe = vim.fn.fnamemodify(cmd[1] or '', ':t')
+  elseif type(cmd) == 'string' then
+    exe = cmd:match '^%s*(%S+)'
+    if exe == 'cd' then
+      exe = cmd:match '&&%s*([%w%.%-%_/]+)' or exe
+    end
+  else
+    local name = vim.api.nvim_buf_get_name(buf)
+    exe = vim.fn.fnamemodify(name:match ':([^:]+)$' or 'term', ':t')
+  end
+  if exe == '' then
+    exe = 'term'
+  end
+  local cwd = (type(info) == 'table' and info.cwd) or vim.api.nvim_buf_get_name(buf):match '^term://(.-)//' or ''
+  local dir = vim.fn.fnamemodify(cwd, ':t')
+  if dir == '' or dir == '.' then
+    return exe
+  end
+  return exe .. ' @ ' .. dir
+end
+
 function M.Init()
   local map = vim.keymap.set
 
@@ -13,6 +40,13 @@ function M.Init()
   map({ 'n', 't' }, '<A-i>', function()
     snacks.terminal.toggle(nil, { win = { position = 'float' }, env = { POSITION = 'float' } })
   end, { desc = 'Toggle floating terminal' })
+
+  vim.api.nvim_create_autocmd('TermOpen', {
+    desc = 'Prettify terminal title shown by the snacks terminal winbar',
+    callback = function(args)
+      vim.b[args.buf].term_title = M.TermName(args.buf)
+    end,
+  })
 end
 
 function M.Lsp(map)

@@ -11,6 +11,12 @@ return {
         close_command = 'bdelete! %d',
         offsets = {},
         sort_by = 'insert_after_current',
+        name_formatter = function(buf)
+          if vim.bo[buf.bufnr].buftype ~= 'terminal' then
+            return nil
+          end
+          return require('config.keymaps.terminal').TermName(buf.bufnr)
+        end,
         separator_style = 'thin', -- "slant" | "thick" | "thin" | { 'any', 'any' }
         tab_size = 10,
         show_close_icon = false,
