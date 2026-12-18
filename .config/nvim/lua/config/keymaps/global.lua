@@ -145,7 +145,7 @@ function M.Init()
   end, { desc = 'which_key_ignore', silent = true })
 
   -- Toggle --
-  map('n', 'tn', snacks.notifier.hide, { desc = 'Dismiss All [N]otifications' })
+  map('n', '<leader>tn', snacks.notifier.hide, { desc = 'Dismiss All [N]otifications' })
 end
 
 function M.Toggle()
