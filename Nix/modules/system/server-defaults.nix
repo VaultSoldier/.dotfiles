@@ -1,5 +1,5 @@
 { pkgs, lib, ... }: {
-  imports = [ ../packages/neovim.nix ];
+  imports = [ ../general/neovim.nix ];
 
   environment.systemPackages = with pkgs; [
     htop
