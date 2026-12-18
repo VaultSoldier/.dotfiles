@@ -1,4 +1,5 @@
 { modulesPath, ... }: {
+  # NOTE: sshd on this host comes from modulesPath proxmox-lxc.nix
   imports = [ (modulesPath + "/virtualisation/proxmox-lxc.nix") ];
 
   boot.isContainer = true;
