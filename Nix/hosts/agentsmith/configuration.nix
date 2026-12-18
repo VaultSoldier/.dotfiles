@@ -43,6 +43,7 @@ in
       "NVreg_PreserveVideoMemoryAllocations=1"
     ];
     loader.systemd-boot.enable = true;
+    loader.efi.canTouchEfiVariables = true;
     loader.timeout = 0; # Hide the OS choice for bootloaders.
   };
 
