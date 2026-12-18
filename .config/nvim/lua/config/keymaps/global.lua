@@ -79,16 +79,23 @@ function M.Init()
   map('n', '<S-Tab>', ':tabprevious<CR>', { silent = true })
 
   -- Buffers --
-  map('n', '<S-h>', ':BufferLineCyclePrev<CR>', { desc = 'Previous buffer', silent = true })
-  map('n', '<S-l>', ':BufferLineCycleNext<CR>', { desc = 'Next buffer', silent = true })
-  map('n', '[B', ':BufferLineCyclePrev<CR>', { desc = 'Previous buffer', silent = true })
-  map('n', ']B', ':BufferLineCycleNext<CR>', { desc = 'Next buffer', silent = true })
+  map('n', '<S-h>', '<cmd>bprevious<CR>', { desc = 'Previous buffer', silent = true })
+  map('n', '<S-l>', '<cmd>bnext<CR>', { desc = 'Next buffer', silent = true })
+  map('n', '[B', '<cmd>bprevious<CR>', { desc = 'Previous buffer', silent = true })
+  map('n', ']B', '<cmd>bnext<CR>', { desc = 'Next buffer', silent = true })
 
-  -- Switch buffers with Alt+1-9
+  -- Switch buffers with Alt+1-9 (nth listed buffer, by bufnr)
   for i = 1, 9 do
     map('n', string.format('<A-%s>', i), function()
-      require('bufferline').go_to(i)
-    end)
+      local bufs = vim.fn.getbufinfo { buflisted = 1 }
+      table.sort(bufs, function(a, b)
+        return a.bufnr < b.bufnr
+      end)
+      local target = bufs[i]
+      if target then
+        vim.api.nvim_set_current_buf(target.bufnr)
+      end
+    end, { desc = 'Buffer ' .. i, silent = true })
   end
 
   map('n', '<leader>x', function()
