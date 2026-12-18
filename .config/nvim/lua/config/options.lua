@@ -24,7 +24,7 @@ o.expandtab = true
 o.smartindent = true
 
 -- Search
-o.hlsearch = false
+o.hlsearch = true
 o.incsearch = true
 
 -- disable nvim intro
