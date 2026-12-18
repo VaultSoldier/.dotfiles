@@ -56,6 +56,7 @@ function M.Init()
 
   -- conform --
   map({ 'n', 'v' }, '<leader>af', function()
+    require('lazy').load { plugins = { 'conform.nvim' } }
     require('conform').format {
       lsp_format = 'fallback',
       timeout_ms = 1000,

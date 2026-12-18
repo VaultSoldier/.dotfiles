@@ -1,6 +1,6 @@
 return {
   'stevearc/conform.nvim',
-  event = 'BufWritePre', -- uncomment for format on save
+  lazy = true,
   config = function()
     local options = {
       formatters_by_ft = {
