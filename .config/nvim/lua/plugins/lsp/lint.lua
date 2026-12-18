@@ -5,13 +5,6 @@ return {
     config = function()
       local lint = require 'lint'
 
-      local original = lint.linters.terraform_validate
-      lint.linters.terraform_validate = function()
-        local linter = original()
-        linter.cmd = 'terraform'
-        return linter
-      end
-
       lint.linters_by_ft = {
         terraform = { 'terraform_validate' },
         ['yaml.ansible'] = { 'ansible_lint' },
