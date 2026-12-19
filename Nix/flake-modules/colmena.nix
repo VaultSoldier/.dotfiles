@@ -11,7 +11,7 @@
       };
     };
 
-    nixbuild =
+    ct-nixbuild =
       {
         name,
         nodes,
@@ -21,9 +21,54 @@
       {
         deployment = {
           targetHost = "nixbuild";
+          targetUser = "root";
         };
-        imports = [ ../hosts/nixbuild ];
-        networking.hostName = "nixbuild";
+        imports = [ ../hosts/ct-nixbuild ];
+      };
+
+    ct-critical =
+      {
+        name,
+        nodes,
+        pkgs,
+        ...
+      }:
+      {
+        deployment = {
+          targetHost = "critical";
+          targetUser = "root";
+        };
+        imports = [ ../hosts/ct-critical ];
+      };
+
+    ct-gaming =
+      {
+        name,
+        nodes,
+        pkgs,
+        ...
+      }:
+      {
+        deployment = {
+          targetHost = "gaming-ct";
+          targetUser = "root";
+        };
+        imports = [ ../hosts/ct-gaming ];
+      };
+
+    ct-debprod =
+      {
+        name,
+        nodes,
+        pkgs,
+        ...
+      }:
+      {
+        deployment = {
+          targetHost = "deb-production";
+          targetUser = "root";
+        };
+        imports = [ ../hosts/ct-debprod ];
       };
 
     ssk-nixbuild =
@@ -39,7 +84,6 @@
           targetUser = "root";
         };
         imports = [ ../hosts/ssk-nixbuild ];
-        networking.hostName = "tf-nixos-build";
       };
   };
 }

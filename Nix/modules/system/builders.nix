@@ -1,6 +1,6 @@
 { ... }: {
   programs.ssh.extraConfig = ''
-    Host nixbuild-root
+    Host ct-nixbuild-root
       HostName 192.168.11.127
       User root
       StrictHostKeyChecking accept-new
@@ -16,7 +16,7 @@
   nix = {
     buildMachines = [
       {
-        hostName = "nixbuild-root";
+        hostName = "ct-nixbuild-root";
         system = "x86_64-linux";
         maxJobs = 12;
         speedFactor = 1;
