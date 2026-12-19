@@ -231,9 +231,9 @@ in
     ++ builtins.attrValues instDrvs
     ++ lib.optional (ansibleInstance != null) ansible-vault-password;
 
-    env.ANSIBLE_VAULT_PASSWORD_FILE = lib.mkIf (ansibleInstance != null) (
-      lib.getExe ansible-vault-password
-    );
+    env = lib.mkIf (ansibleInstance != null) {
+      ANSIBLE_VAULT_PASSWORD_FILE = lib.getExe ansible-vault-password;
+    };
 
     enterShell = lib.mkIf config.bwVault.autoLogin loginHints;
   };
