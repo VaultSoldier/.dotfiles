@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }:
+{ inputs, lib, pkgs, ... }:
 let
   hostname = "desktop";
 in
@@ -14,7 +14,9 @@ in
   };
 
   boot = {
-    kernelPackages = pkgs.linuxPackages_latest;
+    # mkDefault so system.eac can swap in the CachyOS-signed EAC kernel;
+    # the non-eac specialisation falls back to this.
+    kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
 
     plymouth = {
       enable = true;

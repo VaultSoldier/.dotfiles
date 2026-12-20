@@ -4,13 +4,15 @@
   config,
   ...
 }:
-let
-  cfg = config.system.eac;
-in
 {
+  imports = [
+    inputs.cachyos.nixosModules.cachyos-eac
+    inputs.cachyos.nixosModules.epic-eac
+  ];
+
   options.system.eac = {
     enable = lib.mkEnableOption ''
-      the CachyOS-signed EAC kernel (Easy Anti-Cheat Linux v2) as the default
+      CachyOS-signed EAC kernel (Easy Anti-Cheat Linux v2) as the default
       boot, with a "non-eac" specialisation on the regular kernel.
       Requires x86_64 UEFI with Secure Boot, TPM 2.0 and IOMMU enabled,
       systemd-boot, and the CachyOS CA enrolled in the firmware's db
@@ -18,24 +20,25 @@ in
     '';
   };
 
-  config = lib.mkIf cfg.enable {
-    imports = [
-      inputs.cachyos.nixosModules.cachyos-eac
-      inputs.cachyos.nixosModules.epic-eac
-    ];
-
+  config = lib.mkIf config.system.eac.enable {
     nixpkgs.overlays = [ inputs.cachyos.overlays.pinned ];
 
-    # Default boot: CachyOS-signed EAC kernel + signed systemd-boot +
-    # Epic EAC service compatibility.
+    # Keep nixpkgs' own lsm= kernel parameter (from security.lsm) in sync
+    # with what the EAC kernel needs, so the cachyos-eac module's lsm=
+    # parameter is a superset regardless of how the kernel merges duplicates.
+    security.lsm = lib.mkForce [
+      "landlock"
+      "lockdown"
+      "yama"
+      "integrity"
+      "bpf"
+    ];
+
     cachyos-eac.enable = true;
     services.epic-eac.enable = true;
 
-    # Fallback boot on the regular kernel (set boot.kernelPackages to
-    # mkDefault in the host config so this resolves back to it).
     specialisation.non-eac.configuration = {
-      cachyos-eac.enable = false;
-      services.epic-eac.enable = false;
+      system.eac.enable = lib.mkForce false;
     };
   };
 }

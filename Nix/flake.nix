@@ -46,6 +46,10 @@
       url = "github:devitek/artcraft-nixos";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    cachyos = {
+      url = "github:xddxdd/nix-cachyos-kernel";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     split-monitor-workspaces = {
       url = "github:zjeffer/split-monitor-workspaces/release/0.57.x";
       flake = false;

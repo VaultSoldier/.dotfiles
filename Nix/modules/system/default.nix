@@ -14,12 +14,14 @@
     ./flatpak.nix
     ./fprintd.nix
     ./wireguard.nix
+    ./eac.nix
   ];
 
   system.flatpak.enable = lib.mkDefault false;
   system.fprintd.enable = lib.mkDefault false;
   system.power_management.enable = lib.mkDefault false;
   system.wg.enable = lib.mkDefault false;
+  system.eac.enable = lib.mkDefault false;
   system.ssh.enable = lib.mkDefault true;
 
   programs.nh = {

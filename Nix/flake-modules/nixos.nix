@@ -29,6 +29,7 @@ in
         system = {
           flatpak.enable = true;
           wg.enable = false;
+          eac.enable = true;
           ssh.enable = true;
         };
       }
