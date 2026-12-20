@@ -9,6 +9,8 @@
         system = "x86_64-linux";
         overlays = [ ];
       };
+      # make flake inputs available as `inputs` arg inside node modules (sops.nix etc.)
+      specialArgs = { inherit inputs; };
     };
 
     ct-nixbuild =

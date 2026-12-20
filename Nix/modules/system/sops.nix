@@ -25,10 +25,12 @@ in
   sops.age.keyFile = "/home/vs/.config/sops/age/keys.txt";
 
   # Materialize each secret only on hosts that actually consume it.
+  # Custom-option gates use `?` so hosts that don't import the defining
+  # module (e.g. CTs importing only sops.nix) still evaluate.
   sops.secrets = lib.mkMerge [
     (lib.mapAttrs (
       _name: yamlKey:
-      lib.mkIf config.system.wg.enable {
+      lib.mkIf (config.system ? wg && config.system.wg.enable) {
         key = "wg_keys/${yamlKey}";
       }
     ) wgKeyPaths)
@@ -47,22 +49,34 @@ in
         group = "users";
       };
 
-      build_key = lib.mkIf config.nix.distributedBuilds {
+      build_key = lib.mkIf (
+        builtins.hasAttr "nix" config && config.nix ? distributedBuilds && config.nix.distributedBuilds
+      ) {
         mode = "0400";
         owner = "root";
         group = "root";
       };
 
-      bitwarden_master_password = lib.mkIf config.packages.bitwarden.enable {
+      bitwarden_master_password = lib.mkIf (
+        builtins.hasAttr "packages" config && config.packages ? bitwarden && config.packages.bitwarden.enable
+      ) {
         mode = "0400";
         owner = "vs";
         group = "users";
       };
-      bitwarden_master_password_ssk = lib.mkIf config.packages.bitwarden.enable {
+      bitwarden_master_password_ssk = lib.mkIf (
+        builtins.hasAttr "packages" config && config.packages ? bitwarden && config.packages.bitwarden.enable
+      ) {
         mode = "0400";
         owner = "vs";
         group = "users";
       };
+
+      # env-file for the vaultwarden docker stack on hosts running it
+      docker-stack-vaultwarden-env = lib.mkIf (
+        builtins.hasAttr "dockerStacks" config.services
+        && builtins.hasAttr "vaultwarden" config.services.dockerStacks
+      ) { };
     }
   ];
 }
