@@ -10,11 +10,12 @@
 
   config = {
     desktop.caelestia.enable = lib.mkDefault false;
-    home-manager.users.vs = lib.mkIf config.desktop.caelestia.enable {
-      imports = [
-        ../../modules/home-manager/caelestia.nix
-        ./caelestia.nix
-      ];
-    };
+    home-manager.users.vs.imports = [
+      ./home-manager.nix
+    ]
+    ++ lib.optionals config.desktop.caelestia.enable [
+      ../../modules/home-manager/caelestia.nix
+      ./caelestia.nix
+    ];
   };
 }

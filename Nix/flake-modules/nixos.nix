@@ -6,14 +6,7 @@ let
   system = "x86_64-linux";
   commonModules = [
     ../configuration.nix
-    inputs.home-manager.nixosModules.home-manager
-    {
-      home-manager.useGlobalPkgs = true;
-      home-manager.useUserPackages = true;
-      home-manager.extraSpecialArgs = { inherit inputs; };
-      home-manager.backupFileExtension = null;
-      home-manager.users.vs.imports = [ ../modules/home-manager ];
-    }
+    ../modules/home-manager/nixos.nix
   ];
 in
 {
@@ -38,8 +31,6 @@ in
           wg.enable = false;
           ssh.enable = true;
         };
-
-        home-manager.users.vs.imports = [ ../hosts/desktop/home-manager.nix ];
       }
       ../hosts/desktop
       ../modules/hardware/nvidia.nix
@@ -70,8 +61,6 @@ in
           power_management.enable = true;
           flatpak.enable = true;
         };
-
-        home-manager.users.vs.imports = [ ../hosts/agentsmith/home-manager.nix ];
       }
       ../hosts/agentsmith
       ../modules/hardware/intel.nix
