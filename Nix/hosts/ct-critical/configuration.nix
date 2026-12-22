@@ -6,8 +6,6 @@
 
   virtualisation.docker.enable = true;
 
-  # uptime-kuma moved here from the retired CT-Kuma; vaultwarden config moved
-  # here from CT-VaultWarden (data restored from migration backup).
   services.dockerStacks = {
     rustdesk.source = ../../containers/rustdesk;
     uptime-kuma.source = ../../containers/uptime-kuma;
