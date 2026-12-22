@@ -38,6 +38,10 @@
       url = "github:VaultSoldier/shell?ref=custom";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    kanata-switcher = {
+      url = "github:7mind/kanata-switcher";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     artcraft = {
       url = "github:devitek/artcraft-nixos";
       inputs.nixpkgs.follows = "nixpkgs";
