@@ -120,6 +120,10 @@ in
               class = "^steam_app_|^steam_proton$";
               layer = "game";
             }
+            {
+              class = "(?i)\\.exe$";
+              layer = "game";
+            }
             # { class = "kitty|alacritty|com.mitchellh.ghostty|wezterm"; layer = "terminal"; }
             # { class = "^firefox$"; layer = "browser"; }
             # { on_native_terminal = "tty"; }
