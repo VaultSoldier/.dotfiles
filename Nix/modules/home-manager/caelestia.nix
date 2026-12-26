@@ -173,6 +173,7 @@ in
         enabled = lib.mkDefault true;
         base = lib.mkDefault 0.70;
         layers = lib.mkDefault 0.2;
+        blurEnabled = lib.mkDefault true;
       };
     };
 
@@ -430,7 +431,6 @@ in
         apps = lib.mkDefault true;
         actions = lib.mkDefault true;
         schemes = lib.mkDefault false;
-        variants = lib.mkDefault false;
         wallpapers = lib.mkDefault false;
       };
       actions = lib.mkDefault [
@@ -468,22 +468,11 @@ in
           dangerous = false;
         }
         {
-          name = "Variant";
-          icon = "colors";
-          description = "Change the current scheme variant";
-          command = [
-            "autocomplete"
-            "variant"
-          ];
-          enabled = true;
-          dangerous = false;
-        }
-        {
           name = "Random";
           icon = "casino";
           description = "Switch to a random wallpaper";
           /*nixfmt:disable*/
-          command = [ "caelestia" "wallpaper" "-r" ];
+          command = [ "ipc" "wallpaper" "random" ];
           /*nixfmt:enable*/
           enabled = true;
           dangerous = false;
@@ -545,7 +534,7 @@ in
           icon = "settings";
           description = "Configure the shell";
           /*nixfmt:disable*/
-          command = [ "caelestia" "shell" "nexus" "open" ];
+          command = [ "ipc" "nexus" "open" ];
           /*nixfmt:enable*/
           enabled = true;
           dangerous = false;
@@ -576,6 +565,7 @@ in
       defaultExpireTimeout = lib.mkDefault 5000;
       fullscreenExpireTimeout = lib.mkDefault 2000;
       clearThreshold = lib.mkDefault 0.3;
+      clearVelocity = lib.mkDefault 1000;
       expandThreshold = lib.mkDefault 20;
       actionOnClick = lib.mkDefault false;
       groupPreviewNum = lib.mkDefault 3;
@@ -599,7 +589,6 @@ in
       audioIncrement = lib.mkDefault 0.1;
       brightnessIncrement = lib.mkDefault 0.1;
       maxVolume = lib.mkDefault 1;
-      smartScheme = lib.mkDefault true;
       lyricsBackend = lib.mkDefault "Auto";
       defaultPlayer = lib.mkDefault "Spotify";
       playerAliases = lib.mkDefault [
@@ -722,7 +711,6 @@ in
       sessionGif = lib.mkDefault "~/.dotfiles/assets/nekolay.gif";
       noNotifsPic = lib.mkDefault "root:/assets/dino.png";
       lockNoNotifsPic = lib.mkDefault "root:/assets/dino.png";
-      wallpaperDir = lib.mkDefault "~/Pictures/Wallpapers";
       lyricsDir = lib.mkDefault "~/Music/lyrics";
     };
   };
