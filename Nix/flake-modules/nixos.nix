@@ -21,7 +21,7 @@ in
           caelestia.enable = true;
         };
         packages = {
-          virtualisation.enable = true;
+          virtualisation.enable = false;
         };
         games = {
           osu.enable = true;
