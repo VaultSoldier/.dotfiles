@@ -1,4 +1,10 @@
-{ ... }: {
+{
+  pkgs,
+  ...
+}:
+{
+  environment.systemPackages = [ pkgs.colmena ];
+
   programs.ssh.extraConfig = ''
     Host ct-nixbuild-root
       HostName 192.168.11.127
