@@ -46,7 +46,7 @@
     nextcloud-client
     qbittorrent
     yt-dlp
-    rustdesk
+    rustdesk-flutter
     virt-viewer # spice viewer
     dbeaver-bin
     sqlitebrowser
