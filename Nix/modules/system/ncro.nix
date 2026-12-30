@@ -2,7 +2,6 @@
 # binary caches and routes each narinfo/NAR request to the fastest one.
 {
   inputs,
-  lib,
   ...
 }:
 {
@@ -39,6 +38,5 @@
     };
   };
 
-  # point nix at the ncro.
-  nix.settings.substituters = lib.mkForce [ "http://localhost:8080" ];
+  nix.settings.substituters = [ "http://localhost:8080" ];
 }
