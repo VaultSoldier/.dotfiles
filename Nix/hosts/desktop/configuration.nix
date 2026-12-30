@@ -1,4 +1,8 @@
-{ inputs, lib, pkgs, ... }:
+{
+  lib,
+  pkgs,
+  ...
+}:
 let
   hostname = "desktop";
 in

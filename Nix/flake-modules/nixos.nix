@@ -36,6 +36,7 @@ in
       ../hosts/desktop
       ../modules/hardware/nvidia.nix
       ../modules/hardware/fifine-am8.nix
+      ../modules/hardware/madcatz-rat6.nix
     ]
     ++ commonModules;
   };
