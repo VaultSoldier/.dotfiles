@@ -49,28 +49,45 @@ in
         group = "users";
       };
 
-      build_key = lib.mkIf (
-        builtins.hasAttr "nix" config && config.nix ? distributedBuilds && config.nix.distributedBuilds
-      ) {
-        mode = "0400";
-        owner = "root";
-        group = "root";
-      };
+      build_key =
+        lib.mkIf
+          (builtins.hasAttr "nix" config && config.nix ? distributedBuilds && config.nix.distributedBuilds)
+          {
+            mode = "0400";
+            owner = "root";
+            group = "root";
+          };
 
-      bitwarden_master_password = lib.mkIf (
-        builtins.hasAttr "packages" config && config.packages ? bitwarden && config.packages.bitwarden.enable
-      ) {
-        mode = "0400";
-        owner = "vs";
-        group = "users";
-      };
-      bitwarden_master_password_ssk = lib.mkIf (
-        builtins.hasAttr "packages" config && config.packages ? bitwarden && config.packages.bitwarden.enable
-      ) {
-        mode = "0400";
-        owner = "vs";
-        group = "users";
-      };
+      nix_binary_cache_signing_key =
+        lib.mkIf (config.system ? binaryCache && config.system.binaryCache.enable)
+          {
+            sopsFile = ../../secrets/cache-signing.yaml;
+          };
+
+      bitwarden_master_password =
+        lib.mkIf
+          (
+            builtins.hasAttr "packages" config
+            && config.packages ? bitwarden
+            && config.packages.bitwarden.enable
+          )
+          {
+            mode = "0400";
+            owner = "vs";
+            group = "users";
+          };
+      bitwarden_master_password_ssk =
+        lib.mkIf
+          (
+            builtins.hasAttr "packages" config
+            && config.packages ? bitwarden
+            && config.packages.bitwarden.enable
+          )
+          {
+            mode = "0400";
+            owner = "vs";
+            group = "users";
+          };
 
       # env-file for the vaultwarden docker stack on hosts running it
       docker-stack-vaultwarden-env = lib.mkIf (

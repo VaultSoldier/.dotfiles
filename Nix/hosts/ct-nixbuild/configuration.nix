@@ -3,7 +3,7 @@
   imports = [ (modulesPath + "/virtualisation/proxmox-lxc.nix") ];
 
   boot.isContainer = true;
-
+  system.binaryCache.enable = true;
   systemd.suppressedSystemUnits = [
     "dev-mqueue.mount"
     "sys-kernel-debug.mount"
