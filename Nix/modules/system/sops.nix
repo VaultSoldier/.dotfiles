@@ -64,6 +64,18 @@ in
             sopsFile = ../../secrets/cache-signing.yaml;
           };
 
+      nixbuild_cache_htpasswd =
+        lib.mkIf (config.system ? binaryCache && config.system.binaryCache.enable)
+          {
+            sopsFile = ../../secrets/cache-signing.yaml;
+            owner = "nginx";
+            group = "nginx";
+            mode = "0440";
+          };
+      nixbuild_cache_netrc = lib.mkIf ((config.services ? ncro) && config.services.ncro.enable) {
+        sopsFile = ../../secrets/cache-signing.yaml;
+      };
+
       bitwarden_master_password =
         lib.mkIf
           (

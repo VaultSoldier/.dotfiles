@@ -1,6 +1,7 @@
 # ncro (Nix Cache Route Optimizer): local proxy that races the configured
 # binary caches and routes each narinfo/NAR request to the fastest one.
 {
+  config,
   inputs,
   ...
 }:
@@ -9,6 +10,7 @@
 
   services.ncro = {
     enable = true;
+    netrcFile = config.sops.secrets.nixbuild_cache_netrc.path;
     settings = {
       server.listen = "localhost:8080";
 
