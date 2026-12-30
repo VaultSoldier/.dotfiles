@@ -43,7 +43,7 @@ return {
       enabled = true,
       sources = {
         explorer = {
-          layout = { preset = 'vertical', preview = false },
+          layout = { preset = 'sidebar', preview = false },
           jump = { close = true },
         },
       },
