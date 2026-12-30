@@ -3,6 +3,7 @@
   imports = [
     ./audio.nix
     ./builders.nix
+    ./ncro.nix
     ./docker-stacks.nix
     ./locale.nix
     ./sddm.nix

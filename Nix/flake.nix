@@ -42,6 +42,10 @@
       url = "github:7mind/kanata-switcher";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    ncro = {
+      url = "github:manic-systems/ncro";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     artcraft = {
       url = "github:devitek/artcraft-nixos";
       inputs.nixpkgs.follows = "nixpkgs";
