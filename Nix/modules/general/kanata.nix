@@ -65,10 +65,10 @@ in
              del del
 
              lalt (tap-hold-press $rapid-tap-time $rapid-hold-time
-                    (tap-dance $tap-time (lalt (multi lalt (layer-toggle fnrow))))
+                    (tap-dance $tap-time (lalt (multi lalt (layer-toggle fnrow) caps)))
                     lalt)
              lmet (tap-hold-press $rapid-tap-time $rapid-hold-time
-                    (tap-dance $tap-time (lmet (multi lmet (layer-toggle fnrow))))
+                    (tap-dance $tap-time (lmet (multi lmet (layer-toggle fnrow) caps)))
                     lmet)
             )
 
